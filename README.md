@@ -1,17 +1,14 @@
 # Matrix Operations
 
-A responsive, single-page educational website for learning matrix operations. It runs directly in a modern browser and has no external dependencies.
+A simple responsive website for learning matrix vocabulary and matrix products. Open `index.html` in a browser to use it. The site has no external dependencies.
 
-## Run it
+## Sections
 
-Open `index.html` in your browser. You can also enable GitHub Pages for this repository to publish the site online.
+- Vocabulary with six key terms
+- Worked examples with dimension checks and matrix multiplication
+- A separate color-coded matrix product diagram
+- Four common mistakes
+- Testing tips
+- A placeholder More section for future lessons
 
-## What's included
-
-- Vocabulary, worked examples, common mistakes, testing tips, and a future-features section
-- Color-coded matrix multiplication diagram
-- Interactive 2×2 and 3×3 calculator for addition, subtraction, multiplication, transpose, determinant, and inverse
-- Input validation and accessible status/error messages
-- Responsive layout and keyboard-accessible tab navigation
-
-All website code and styles are in `index.html`.
+The site is built with HTML, CSS and JavaScript in `index.html`.
