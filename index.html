@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a35">
+  <meta name="description" content="A friendly, interactive guide to matrix operations: vocabulary, worked examples, common mistakes, testing tips, and a matrix calculator.">
+  <title>Matrix Operations — Learn, practice, understand</title>
+  <style>
+    :root{--ink:#17213d;--muted:#66708a;--navy:#101a35;--blue:#4668e8;--blue-dark:#3151ce;--cyan:#dff7f5;--purple:#eeeaff;--pink:#ffe8ee;--yellow:#fff4d8;--paper:#f7f8fc;--white:#fff;--line:#e4e8f1;--green:#147d63;--red:#a6384d;--shadow:0 18px 55px rgba(27,39,78,.10);--radius:22px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}.shell{max-width:1180px;width:calc(100% - 40px);margin:0 auto}.topbar{background:var(--navy);color:white}.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:74px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:-.03em}.brand-mark{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#7991ff,#4ed4c2);color:#101a35;font-weight:900;font-size:20px}.brand span:last-child{font-size:17px}.top-note{font-size:13px;color:#c5cce0}.hero{position:relative;overflow:hidden;padding:74px 0 64px;background:radial-gradient(ellipse at 86% 30%,rgba(85,219,199,.16),transparent 30%),radial-gradient(ellipse at 66% 100%,rgba(107,128,255,.17),transparent 36%),var(--navy);color:white}.hero:after{content:"";position:absolute;right:-90px;top:-150px;width:430px;height:430px;border:1px solid rgba(255,255,255,.1);border-radius:50%;box-shadow:0 0 0 45px rgba(255,255,255,.025),0 0 0 95px rgba(255,255,255,.02)}.hero-content{position:relative;z-index:1;max-width:760px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#99f0dc;font-size:12px;text-transform:uppercase;letter-spacing:.13em;font-weight:800}.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#65dbc4}.hero h1{font-size:clamp(42px,6.6vw,76px);line-height:1.03;letter-spacing:-.065em;margin:19px 0 18px;max-width:740px}.hero h1 em{font-style:normal;color:#82e6d3}.hero p{max-width:620px;color:#c9d1e4;font-size:18px;margin:0 0 28px}.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.button{border:0;border-radius:12px;padding:12px 18px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;transition:transform .18s,background .18s}.button:hover{transform:translateY(-2px)}.button-primary{background:#83e5d2;color:#10203a}.button-primary:hover{background:#a4f0e2}.button-quiet{color:white;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.17)}.hero-stat{margin-top:42px;display:flex;gap:30px;color:#aab5cd;font-size:13px}.hero-stat strong{color:white;font-size:15px;display:block}.tabs-wrap{position:sticky;top:0;z-index:10;background:rgba(247,248,252,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.tabs{display:flex;gap:5px;overflow-x:auto;padding:12px 0;scrollbar-width:thin}.tab{white-space:nowrap;border:0;background:transparent;color:var(--muted);font-size:14px;font-weight:750;padding:11px 16px;border-radius:11px}.tab:hover{background:#eef1fa;color:var(--ink)}.tab[aria-selected="true"]{background:var(--navy);color:white;box-shadow:0 5px 14px rgba(16,26,53,.15)}main{padding:42px 0 80px}.tab-panel{display:none;animation:appear .24s ease}.tab-panel.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 0 25px}.section-heading h2{margin:4px 0 8px;font-size:clamp(28px,4vw,40px);letter-spacing:-.045em;line-height:1.12}.section-heading p{margin:0;color:var(--muted);max-width:680px}.kicker{color:var(--blue);font-weight:850;font-size:12px;text-transform:uppercase;letter-spacing:.12em}.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.intro-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:20px;margin-bottom:22px}.welcome-card{padding:30px;min-height:235px;position:relative;overflow:hidden}.welcome-card h3{margin:0 0 9px;font-size:25px;letter-spacing:-.03em}.welcome-card p{color:var(--muted);max-width:650px;margin:0}.welcome-card .formula{font-size:26px;font-weight:800;letter-spacing:.05em;margin-top:24px;color:var(--blue)}.mini-card{padding:25px;background:linear-gradient(145deg,#e9f8f6,#f3f5ff);display:flex;flex-direction:column;justify-content:center}.mini-card .big{font-size:31px;font-weight:850;letter-spacing:-.05em}.mini-card p{margin:4px 0 0;color:var(--muted);font-size:14px}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.quick-card{padding:23px}.icon-tile{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:var(--purple);font-size:18px;margin-bottom:15px}.quick-card:nth-child(2) .icon-tile{background:var(--cyan)}.quick-card:nth-child(3) .icon-tile{background:var(--yellow)}.quick-card h3{margin:0 0 7px;font-size:17px}.quick-card p{font-size:14px;color:var(--muted);margin:0}.inline-link{color:var(--blue);font-weight:800;text-decoration:none;display:inline-block;margin-top:14px;font-size:14px}.inline-link:hover{text-decoration:underline}.vocab-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.term-card{padding:22px 24px;display:grid;grid-template-columns:44px 1fr;gap:14px}.term-symbol{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--purple);color:#5043bd;font-weight:850;font-size:18px}.term-card:nth-child(3n+2) .term-symbol{background:var(--cyan);color:#087d70}.term-card:nth-child(3n) .term-symbol{background:var(--yellow);color:#9b6b0d}.term-card h3{margin:1px 0 4px;font-size:17px}.term-card p{margin:0;color:var(--muted);font-size:14px}.term-card .math{font-weight:750;color:var(--ink)}.examples-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.example-card{padding:24px}.example-card h3{font-size:19px;margin:0 0 5px}.example-card>p{margin:0 0 17px;color:var(--muted);font-size:14px}.step{display:flex;gap:12px;margin:13px 0;align-items:flex-start;font-size:14px}.step-num{flex:0 0 27px;height:27px;border-radius:9px;background:#edf0ff;color:var(--blue);font-weight:850;display:grid;place-items:center;font-size:13px}.matrix-line{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin:15px 0}.matrix-label{font-weight:850}.matrix{display:inline-grid;position:relative;padding:4px 11px;gap:5px 14px;grid-template-columns:repeat(2,auto);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px;text-align:center}.matrix:before,.matrix:after{content:"";position:absolute;top:0;bottom:0;width:5px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}.matrix:before{left:0;border-left:2px solid var(--ink)}.matrix:after{right:0;border-right:2px solid var(--ink)}.matrix-three{grid-template-columns:repeat(3,auto)}.operator{font-size:19px;font-weight:800;color:var(--muted)}.result-box{border-radius:13px;background:#f1f3ff;padding:14px 16px;margin-top:14px}.result-box strong{color:var(--blue-dark)}.diagram-card{grid-column:1/-1;padding:26px}.diagram-header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.diagram-header h3{margin:0 0 5px;font-size:20px}.diagram-header p{margin:0;color:var(--muted);font-size:14px}.color-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.legend-item{display:flex;align-items:center;gap:6px}.swatch{width:11px;height:11px;border-radius:4px}.swatch-a{background:#ffcad6}.swatch-b{background:#bceee4}.swatch-result{background:#d6d1ff}.diagram-work{display:grid;grid-template-columns:auto auto auto auto auto;gap:14px;align-items:center;justify-content:center;margin:26px auto 16px;max-width:780px}.diagram-matrix{display:grid;grid-template-columns:repeat(2,46px);gap:7px;padding:10px;border-left:2px solid #8a93a9;border-right:2px solid #8a93a9}.diagram-matrix span{width:46px;height:42px;display:grid;place-items:center;border-radius:9px;font-family:ui-monospace,monospace;font-weight:800}.diagram-matrix.a span{background:#ffe5eb}.diagram-matrix.b span{background:#ddf7f0}.diagram-matrix.result span{background:#ece9ff}.diagram-matrix .highlight-row{outline:2px solid #eb7590;outline-offset:1px}.diagram-matrix .highlight-col{outline:2px solid #34a990;outline-offset:1px}.diagram-sign{font-weight:900;font-size:22px;color:#8089a1}.dot-product{max-width:600px;margin:0 auto;text-align:center;color:var(--muted);font-size:14px}.dot-product strong{color:var(--ink)}.mistake-grid,.tips-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.note-card{padding:23px;border-left:4px solid #f08a9e}.note-card:nth-child(2n){border-left-color:#e4b54a}.note-card h3{margin:0 0 7px;font-size:17px}.note-card p{margin:0;color:var(--muted);font-size:14px}.fix{margin-top:12px;background:#f7f8fc;padding:11px 13px;border-radius:10px;font-size:13px}.fix strong{color:var(--green)}.tip-card{padding:23px}.tip-number{color:var(--blue);font-size:13px;font-weight:900;letter-spacing:.1em}.tip-card h3{margin:6px 0;font-size:17px}.tip-card p{margin:0;color:var(--muted);font-size:14px}.checklist{margin-top:18px;background:var(--navy);color:white;padding:25px;border-radius:var(--radius);display:flex;justify-content:space-between;align-items:center;gap:20px}.checklist h3{margin:0 0 5px}.checklist p{margin:0;color:#c4cce0;font-size:14px}.checklist ul{margin:0;padding-left:20px;color:#e3e7f2;font-size:13px}.more-card{padding:36px;text-align:center;max-width:760px;margin:0 auto}.more-icon{width:64px;height:64px;border-radius:19px;background:var(--purple);display:grid;place-items:center;margin:0 auto 17px;font-size:27px}.more-card h3{font-size:26px;margin:0 0 8px;letter-spacing:-.035em}.more-card>p{max-width:560px;margin:0 auto;color:var(--muted)}.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:25px;text-align:left}.roadmap-item{background:#f7f8fc;border:1px solid var(--line);padding:14px;border-radius:13px;font-size:13px;font-weight:700}.roadmap-item span{display:block;color:var(--blue);font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}.calculator{padding:25px;margin-top:22px}.calc-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:18px}.calc-heading h3{margin:0;font-size:22px;letter-spacing:-.03em}.calc-heading p{margin:4px 0 0;color:var(--muted);font-size:14px}.calc-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.select-wrap label{font-size:12px;font-weight:800;color:var(--muted);display:block;margin-bottom:4px}.select-wrap select{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 30px 9px 11px;color:var(--ink);font-weight:700}.matrix-inputs{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:start}.input-group h4{margin:0 0 9px;font-size:14px}.input-grid{display:grid;gap:7px}.input-grid input{width:100%;min-width:0;height:41px;border:1px solid #dfe4ef;border-radius:9px;text-align:center;color:var(--ink);font-weight:700;background:#fbfcff}.input-grid input:focus{outline:3px solid rgba(70,104,232,.16);border-color:var(--blue)}.input-grid input[disabled]{background:#f0f2f7;color:#9aa2b4}.calc-symbol{font-weight:900;font-size:25px;color:#9ba3b5;padding-top:37px}.operation-bar{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.op-button{border:1px solid var(--line);border-radius:10px;background:white;padding:9px 13px;font-size:13px;font-weight:750;color:var(--muted)}.op-button:hover{border-color:#aab8f5;color:var(--blue)}.op-button.active{background:var(--blue);border-color:var(--blue);color:white}.calc-footer{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.calculate-button{background:var(--navy);color:white}.calculate-button:hover{background:#26365f}.reset-button{background:transparent;color:var(--muted);border:1px solid var(--line)}.message{display:none;padding:11px 14px;border-radius:10px;margin-top:15px;font-size:14px}.message.error{display:block;background:#fff0f2;color:var(--red);border:1px solid #ffd1d8}.message.success{display:block;background:#eaf8f3;color:#116a54;border:1px solid #c8ecdf}.output{display:none;margin-top:17px;padding:18px;background:#f4f5ff;border:1px solid #e1e4ff;border-radius:14px}.output.show{display:block}.output-title{font-size:13px;color:var(--muted);font-weight:800;margin-bottom:12px}.output-body{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.output .matrix{font-size:17px;gap:7px 16px}.empty-output{color:var(--muted);font-size:14px}.footer{border-top:1px solid var(--line);padding:27px 0 36px;color:var(--muted);font-size:13px}.footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.footer strong{color:var(--ink)}
+    @media(max-width:800px){.intro-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:1fr 1fr}.examples-layout{grid-template-columns:1fr}.diagram-card{grid-column:auto}.diagram-header{display:block}.color-legend{margin-top:15px}.diagram-work{gap:8px}.diagram-matrix{grid-template-columns:repeat(2,38px)}.diagram-matrix span{width:38px;height:38px}.mistake-grid,.tips-grid{grid-template-columns:1fr 1fr}.checklist{align-items:flex-start;flex-direction:column}}
+    @media(max-width:560px){.shell{width:calc(100% - 28px)}.topbar-inner{min-height:62px}.top-note{display:none}.hero{padding:53px 0 47px}.hero p{font-size:16px}.hero-stat{gap:19px;margin-top:30px}.tabs{padding:9px 0}.tab{padding:10px 12px;font-size:13px}main{padding-top:30px}.section-heading{display:block}.section-heading p{font-size:14px}.quick-grid,.vocab-grid,.mistake-grid,.tips-grid{grid-template-columns:1fr}.welcome-card,.example-card,.diagram-card,.calculator{padding:19px}.matrix-inputs{grid-template-columns:1fr auto 1fr;gap:8px}.calc-symbol{padding-top:38px}.input-grid input{height:38px;padding:2px}.calc-heading{display:block}.calc-controls{margin-top:13px}.diagram-work{grid-template-columns:auto auto auto auto auto;gap:5px}.diagram-matrix{grid-template-columns:repeat(2,31px);padding:7px;gap:5px}.diagram-matrix span{width:31px;height:33px;font-size:13px}.diagram-sign{font-size:17px}.roadmap{grid-template-columns:1fr}.more-card{padding:25px 18px}.hero h1{font-size:46px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top" aria-label="Matrix Operations home"><span class="brand-mark">M</span><span>Matrix Operations</span></a>
+      <div class="top-note">A calmer way to make sense of matrices</div>
+    </div>
+  </header>
+  <section class="hero" id="top">
+    <div class="shell hero-content">
+      <div class="eyebrow">Your visual guide to matrices</div>
+      <h1>Matrix math,<br><em>made clearer.</em></h1>
+      <p>Build confidence with friendly explanations, color-coded examples, and a calculator that shows your work one operation at a time.</p>
+      <div class="hero-actions"><button class="button button-primary" data-go="examples">Explore examples <span aria-hidden="true">→</span></button><button class="button button-quiet" data-go="vocabulary">Start with vocabulary</button></div>
+      <div class="hero-stat"><div><strong>6 operations</strong>in the calculator</div><div><strong>2×2 &amp; 3×3</strong>matrices supported</div><div><strong>Learn at your pace</strong>no sign-up needed</div></div>
+    </div>
+  </section>
+  <div class="tabs-wrap">
+    <nav class="shell tabs" role="tablist" aria-label="Learning sections">
+      <button class="tab" id="tab-vocabulary" role="tab" aria-selected="false" aria-controls="vocabulary" data-tab="vocabulary">Vocabulary</button>
+      <button class="tab" id="tab-examples" role="tab" aria-selected="true" aria-controls="examples" data-tab="examples">Examples &amp; Calculator</button>
+      <button class="tab" id="tab-mistakes" role="tab" aria-selected="false" aria-controls="mistakes" data-tab="mistakes">Common Mistakes</button>
+      <button class="tab" id="tab-tips" role="tab" aria-selected="false" aria-controls="tips" data-tab="tips">Testing Tips</button>
+      <button class="tab" id="tab-more" role="tab" aria-selected="false" aria-controls="more" data-tab="more">More</button>
+    </nav>
+  </div>
+  <main class="shell">
+    <section class="tab-panel" id="vocabulary" role="tabpanel" aria-labelledby="tab-vocabulary" tabindex="0">
+      <div class="section-heading"><div><div class="kicker">The language of matrices</div><h2>Vocabulary to know</h2><p>Get comfortable with these building blocks. The notation will start to feel familiar as you work through examples.</p></div></div>
+      <div class="vocab-grid">
+        <article class="card term-card"><div class="term-symbol">A</div><div><h3>Matrix</h3><p>A rectangular arrangement of numbers in rows and columns. We use capital letters such as <span class="math">A</span> and <span class="math">B</span> to name matrices.</p></div></article>
+        <article class="card term-card"><div class="term-symbol">m×n</div><div><h3>Dimension (order)</h3><p>The size of a matrix, written <span class="math">rows × columns</span>. A matrix with 2 rows and 3 columns is a 2×3 matrix.</p></div></article>
+        <article class="card term-card"><div class="term-symbol">aᵢⱼ</div><div><h3>Entry (element)</h3><p>One number inside a matrix. In <span class="math">aᵢⱼ</span>, the first index <span class="math">i</span> is the row and the second <span class="math">j</span> is the column.</p></div></article>
+        <article class="card term-card"><div class="term-symbol">↔</div><div><h3>Row &amp; column</h3><p>A row runs horizontally; a column runs vertically. Keep track of which is which when checking dimensions and multiplying.</p></div></article>
+        <article class="card term-card"><div class="term-symbol">Aᵀ</div><div><h3>Transpose</h3><p>The transpose flips a matrix over its main diagonal: rows become columns and columns become rows.</p></div></article>
+        <article class="card term-card"><div class="term-symbol">det</div><div><h3>Determinant</h3><p>A number associated with a square matrix. For a 2×2 matrix, <span class="math">[[a,b],[c,d]]</span>, the determinant is <span class="math">ad − bc</span>.</p></div></article>
+        <article class="card term-card"><div class="term-symbol">I</div><div><h3>Identity matrix</h3><p>A square matrix with 1s on the main diagonal and 0s elsewhere. Multiplying by it leaves a compatible matrix unchanged.</p></div></article>
+        <article class="card term-card"><div class="term-symbol">A⁻¹</div><div><h3>Inverse</h3><p>A matrix that “undoes” another matrix: <span class="math">AA⁻¹ = A⁻¹A = I</span>. It exists only when the determinant is nonzero.</p></div></article>
+        <article class="card term-card"><div class="term-symbol">·</div><div><h3>Matrix product</h3><p>Multiply a row from the first matrix by a column from the second, multiply matching entries, then add those products.</p></div></article>
+        <article class="card term-card"><div class="term-symbol">≠</div><div><h3>Compatible dimensions</h3><p>Addition and subtraction need the same dimensions. For <span class="math">AB</span>, the columns of <span class="math">A</span> must equal the rows of <span class="math">B</span>.</p></div></article>
+      </div>
+    </section>
+
+    <section class="tab-panel active" id="examples" role="tabpanel" aria-labelledby="tab-examples" tabindex="0">
+      <div class="section-heading"><div><div class="kicker">See the steps, not just the answer</div><h2>Examples &amp; a hands-on calculator</h2><p>Follow a worked example, then try the operation yourself. Select 2×2 or 3×3 and enter whole numbers or decimals.</p></div></div>
+      <div class="intro-grid">
+        <article class="card welcome-card"><h3>Start with the shape.</h3><p>Before calculating, check the dimensions. They tell you whether an operation is possible and help you predict the size of the answer.</p><div class="formula">(m × n) · (n × p) = (m × p)</div></article>
+        <aside class="card mini-card"><div class="kicker">A quick reminder</div><div class="big">Rows × Columns</div><p>Read dimensions in that order every time.</p></aside>
+      </div>
+      <div class="examples-layout">
+        <article class="card example-card">
+          <h3>Addition: combine matching positions</h3><p>For addition, both matrices must have the same dimensions.</p>
+          <div class="matrix-line"><span class="matrix-label">A =</span><span class="matrix"><span>1</span><span>2</span><span>3</span><span>4</span></span><span class="operator">+</span><span class="matrix-label">B =</span><span class="matrix"><span>5</span><span>6</span><span>7</span><span>8</span></span></div>
+          <div class="step"><span class="step-num">1</span><span>Add entries in the same position: <strong>1 + 5</strong>, <strong>2 + 6</strong>, and so on.</span></div>
+          <div class="step"><span class="step-num">2</span><span>Keep the original shape. The result is also 2×2.</span></div>
+          <div class="result-box"><strong>A + B =</strong><div class="matrix" style="margin-top:9px"><span>6</span><span>8</span><span>10</span><span>12</span></div></div>
+        </article>
+        <article class="card example-card">
+          <h3>2×2 determinant: cross, then subtract</h3><p>For a square matrix, the determinant can tell us whether an inverse exists.</p>
+          <div class="matrix-line"><span class="matrix-label">A =</span><span class="matrix"><span>3</span><span>1</span><span>2</span><span>4</span></span></div>
+          <div class="step"><span class="step-num">1</span><span>Multiply the main diagonal: <strong>3 × 4 = 12</strong>.</span></div>
+          <div class="step"><span class="step-num">2</span><span>Multiply the other diagonal: <strong>1 × 2 = 2</strong>.</span></div>
+          <div class="step"><span class="step-num">3</span><span>Subtract: <strong>det(A) = 12 − 2 = 10</strong>.</span></div>
+          <div class="result-box">Since <strong>10 ≠ 0</strong>, this matrix has an inverse.</div>
+        </article>
+        <article class="card diagram-card">
+          <div class="diagram-header"><div><h3>Multiplication, color-coded</h3><p>Each output is one row–column dot product. Follow the highlighted row and column.</p></div><div class="color-legend"><span class="legend-item"><span class="swatch swatch-a"></span>row from A</span><span class="legend-item"><span class="swatch swatch-b"></span>column from B</span><span class="legend-item"><span class="swatch swatch-result"></span>output</span></div></div>
+          <div class="diagram-work" role="img" aria-label="Matrix A times matrix B. The first row of A and first column of B are highlighted to show the dot product 1 times 5 plus 2 times 7 equals 19.">
+            <div class="diagram-matrix a"><span class="highlight-row">1</span><span class="highlight-row">2</span><span>3</span><span>4</span></div><span class="diagram-sign">×</span>
+            <div class="diagram-matrix b"><span class="highlight-col">5</span><span>6</span><span class="highlight-col">7</span><span>8</span></div><span class="diagram-sign">=</span>
+            <div class="diagram-matrix result"><span>19</span><span>22</span><span>43</span><span>50</span></div>
+          </div>
+          <div class="dot-product"><strong>Top-left answer:</strong> (first row of A) · (first column of B) = <strong>(1 × 5) + (2 × 7) = 19</strong>. Repeat with each row and column to fill the result matrix.</div>
+        </article>
+      </div>
+      <section class="card calculator" aria-labelledby="calc-title">
+        <div class="calc-heading"><div><h3 id="calc-title">Matrix calculator</h3><p>Choose an operation, fill in the matrices, and calculate. Inputs are checked for you.</p></div><div class="calc-controls"><div class="select-wrap"><label for="sizeSelect">Matrix size</label><select id="sizeSelect"><option value="2">2 × 2</option><option value="3">3 × 3</option></select></div></div></div>
+        <div class="matrix-inputs"><div class="input-group"><h4>Matrix A</h4><div class="input-grid" id="gridA" aria-label="Matrix A entries"></div></div><div class="calc-symbol" id="calcSymbol" aria-hidden="true">+</div><div class="input-group" id="groupB"><h4>Matrix B</h4><div class="input-grid" id="gridB" aria-label="Matrix B entries"></div></div></div>
+        <div class="operation-bar" role="group" aria-label="Select matrix operation"><button class="op-button active" data-op="add">Add A + B</button><button class="op-button" data-op="subtract">Subtract A − B</button><button class="op-button" data-op="multiply">Multiply A × B</button><button class="op-button" data-op="transpose">Transpose A</button><button class="op-button" data-op="determinant">Determinant of A</button><button class="op-button" data-op="inverse">Inverse of A</button></div>
+        <div class="calc-footer"><div style="font-size:13px;color:var(--muted)">Tip: use Tab to move through the matrix entries.</div><div style="display:flex;gap:9px"><button class="button reset-button" id="resetButton">Reset</button><button class="button calculate-button" id="calculateButton">Calculate <span aria-hidden="true">→</span></button></div></div>
+        <div class="message" id="message" role="status" aria-live="polite"></div>
+        <div class="output" id="output" aria-live="polite"><div class="output-title" id="outputTitle">Result</div><div class="output-body" id="outputBody"></div></div>
+      </section>
+    </section>
+
+    <section class="tab-panel" id="mistakes" role="tabpanel" aria-labelledby="tab-mistakes" tabindex="0">
+      <div class="section-heading"><div><div class="kicker">Pause before you calculate</div><h2>Common mistakes</h2><p>Most matrix errors come from skipping a dimension check or mixing up the order. Use these quick fixes to catch them early.</p></div></div>
+      <div class="mistake-grid">
+        <article class="card note-card"><h3>Adding matrices with different sizes</h3><p>Matrix addition is entry-by-entry, so every entry needs a matching position in the other matrix.</p><div class="fix"><strong>Check:</strong> Both matrices must have exactly the same number of rows and columns.</div></article>
+        <article class="card note-card"><h3>Multiplying in the wrong order</h3><p>Matrix multiplication is generally not commutative: <span class="math">AB</span> and <span class="math">BA</span> can have different results—or only one may be defined.</p><div class="fix"><strong>Check:</strong> For <span class="math">AB</span>, compare columns of A with rows of B.</div></article>
+        <article class="card note-card"><h3>Pairing entries instead of dot products</h3><p>For multiplication, you do not simply multiply entries in the same positions. Each result uses a full row and a full column.</p><div class="fix"><strong>Try:</strong> Multiply matching row/column entries, then add those products.</div></article>
+        <article class="card note-card"><h3>Forgetting the minus sign in a determinant</h3><p>The 2×2 determinant is <span class="math">ad − bc</span>, not <span class="math">ad + bc</span>.</p><div class="fix"><strong>Remember:</strong> Main diagonal product minus the other diagonal product.</div></article>
+        <article class="card note-card"><h3>Assuming every matrix has an inverse</h3><p>A square matrix with determinant zero is singular and has no inverse.</p><div class="fix"><strong>Check:</strong> Find the determinant first; if it is zero, stop before calculating the inverse.</div></article>
+        <article class="card note-card"><h3>Mixing up rows and columns in a transpose</h3><p>A transpose reflects entries across the main diagonal. It does not reverse the order of every number.</p><div class="fix"><strong>Try:</strong> Copy row 1 into column 1, row 2 into column 2, and so on.</div></article>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tips" role="tabpanel" aria-labelledby="tab-tips" tabindex="0">
+      <div class="section-heading"><div><div class="kicker">Make your work count</div><h2>Testing tips</h2><p>Use a repeatable routine to work accurately under time pressure—and leave enough information for someone to follow your reasoning.</p></div></div>
+      <div class="tips-grid">
+        <article class="card tip-card"><div class="tip-number">TIP 01</div><h3>Write dimensions first</h3><p>Label each matrix with its dimensions before multiplying. It is the fastest way to check whether the product is defined and what size it will be.</p></article>
+        <article class="card tip-card"><div class="tip-number">TIP 02</div><h3>Show one dot product clearly</h3><p>For multiplication, write the row–column calculation for each result entry. This makes arithmetic slips much easier to spot.</p></article>
+        <article class="card tip-card"><div class="tip-number">TIP 03</div><h3>Estimate and check</h3><p>Recalculate a result entry using a different order of mental checks, or substitute a simple value to test whether your answer is reasonable.</p></article>
+        <article class="card tip-card"><div class="tip-number">TIP 04</div><h3>Keep your notation tidy</h3><p>Use brackets, line up rows and columns, and write the operation between matrices. Clear layout helps protect your work from sign errors.</p></article>
+        <article class="card tip-card"><div class="tip-number">TIP 05</div><h3>For inverses, verify the result</h3><p>When possible, multiply your candidate inverse by the original matrix. The result should be the identity matrix (allowing for small rounding differences).</p></article>
+        <article class="card tip-card"><div class="tip-number">TIP 06</div><h3>Practice the operation rules</h3><p>Know the conditions before memorizing steps: matching size for addition, matching inner dimensions for multiplication, and nonzero determinant for an inverse.</p></article>
+      </div>
+      <aside class="checklist"><div><h3>Before you hand it in</h3><p>One last scan can catch a surprising number of mistakes.</p></div><ul><li>Did I check the dimensions?</li><li>Did I use the correct operation rule?</li><li>Are signs and arithmetic correct?</li><li>Does the answer have the expected shape?</li></ul></aside>
+    </section>
+
+    <section class="tab-panel" id="more" role="tabpanel" aria-labelledby="tab-more" tabindex="0">
+      <div class="section-heading"><div><div class="kicker">Growing with your learning</div><h2>More is on the way</h2><p>This space is ready for the next set of learning tools whenever you are.</p></div></div>
+      <article class="card more-card"><div class="more-icon" aria-hidden="true">✦</div><h3>A place for what comes next.</h3><p>The core matrix guide and calculator are ready to use. This section is intentionally set aside for future features—nothing here is a broken or unfinished link.</p><div class="roadmap"><div class="roadmap-item"><span>Future idea</span>Interactive practice quiz</div><div class="roadmap-item"><span>Future idea</span>Step-by-step inverse walkthrough</div><div class="roadmap-item"><span>Future idea</span>More matrix sizes &amp; lessons</div></div></article>
+    </section>
+  </main>
+  <footer class="footer"><div class="shell footer-inner"><div><strong>Matrix Operations</strong> · Learn it one step at a time.</div><div>Made for curious learners. No accounts, trackers, or external libraries.</div></div></footer>
+  <script>
+    (()=>{
+      const tabs=[...document.querySelectorAll('[role="tab"]')];
+      const panels=[...document.querySelectorAll('.tab-panel')];
+      function activateTab(name,focus=false){
+        tabs.forEach(tab=>{const selected=tab.dataset.tab===name;tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;});
+        panels.forEach(panel=>panel.classList.toggle('active',panel.id===name));
+        if(focus){document.getElementById('tab-'+name)?.focus();}
+        window.scrollTo({top:document.querySelector('.tabs-wrap').offsetTop,behavior:'smooth'});
+      }
+      tabs.forEach((tab,index)=>{
+        tab.addEventListener('click',()=>activateTab(tab.dataset.tab));
+        tab.addEventListener('keydown',event=>{
+          let next=index;
+          if(event.key==='ArrowRight')next=(index+1)%tabs.length;
+          else if(event.key==='ArrowLeft')next=(index-1+tabs.length)%tabs.length;
+          else if(event.key==='Home')next=0;
+          else if(event.key==='End')next=tabs.length-1;
+          else return;
+          event.preventDefault();activateTab(tabs[next].dataset.tab,true);
+        });
+      });
+      document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>activateTab(button.dataset.go)));
+
+      const sizeSelect=document.getElementById('sizeSelect');
+      const gridA=document.getElementById('gridA'),gridB=document.getElementById('gridB');
+      const groupB=document.getElementById('groupB'),calcSymbol=document.getElementById('calcSymbol');
+      const message=document.getElementById('message'),output=document.getElementById('output');
+      const outputTitle=document.getElementById('outputTitle'),outputBody=document.getElementById('outputBody');
+      const operations=[...document.querySelectorAll('.op-button')];
+      let operation='add';
+      const symbols={add:'+',subtract:'−',multiply:'×',transpose:'ᵀ',determinant:'det',inverse:'⁻¹'};
+
+      function makeGrid(container,size,label){
+        container.innerHTML='';container.style.gridTemplateColumns=`repeat(${size}, minmax(0, 1fr))`;
+        for(let row=0;row<size;row++)for(let col=0;col<size;col++){
+          const input=document.createElement('input');input.type='number';input.step='any';input.value=(row===col?'1':'0');
+          input.setAttribute('aria-label',`${label}, row ${row+1}, column ${col+1}`);input.dataset.row=row;input.dataset.col=col;
+          container.appendChild(input);
+        }
+      }
+      function readMatrix(container,size,label){
+        const values=[...container.querySelectorAll('input')].map((input,index)=>{
+          const value=input.value.trim();
+          if(value==='')throw new Error(`${label}: enter a number in every cell (row ${Math.floor(index/size)+1}, column ${index%size+1} is blank).`);
+          const number=Number(value);
+          if(!Number.isFinite(number))throw new Error(`${label}: please enter a valid finite number in every cell.`);
+          return number;
+        });
+        return Array.from({length:size},(_,row)=>values.slice(row*size,(row+1)*size));
+      }
+      function renderGrid(container,matrix){
+        container.innerHTML='';container.style.gridTemplateColumns=`repeat(${matrix[0].length}, minmax(0, 1fr))`;
+        matrix.forEach((row,r)=>row.forEach((value,c)=>{
+          const cell=document.createElement('span');cell.textContent=formatNumber(value);cell.setAttribute('aria-label',`row ${r+1}, column ${c+1}: ${formatNumber(value)}`);container.appendChild(cell);
+        }));
+      }
+      function formatNumber(value){
+        if(Math.abs(value)<1e-10)value=0;
+        if(Number.isInteger(value))return String(value);
+        return String(Number(value.toFixed(6)));
+      }
+      function determinant(matrix){
+        const n=matrix.length;
+        if(n===2)return matrix[0][0]*matrix[1][1]-matrix[0][1]*matrix[1][0];
+        return matrix[0][0]*(matrix[1][1]*matrix[2][2]-matrix[1][2]*matrix[2][1])-matrix[0][1]*(matrix[1][0]*matrix[2][2]-matrix[1][2]*matrix[2][0])+matrix[0][2]*(matrix[1][0]*matrix[2][1]-matrix[1][1]*matrix[2][0]);
+      }
+      function inverse(matrix){
+        const det=determinant(matrix);if(Math.abs(det)<1e-12)return null;
+        const n=matrix.length;
+        if(n===2)return [[matrix[1][1]/det,-matrix[0][1]/det],[-matrix[1][0]/det,matrix[0][0]/det]];
+        const cofactors=Array.from({length:3},(_,r)=>Array.from({length:3},(_,c)=>{
+          const minor=matrix.filter((_,ri)=>ri!==r).map(row=>row.filter((_,ci)=>ci!==c));
+          return ((r+c)%2===0?1:-1)*(minor[0][0]*minor[1][1]-minor[0][1]*minor[1][0]);
+        }));
+        return cofactors[0].map((_,r)=>cofactors.map(row=>row[r]/det));
+      }
+      function setMessage(text,type){message.textContent=text;message.className=`message ${type}`;}
+      function clearResult(){message.className='message';message.textContent='';output.classList.remove('show');outputBody.innerHTML='';}
+      function showMatrixResult(title,matrix){
+        outputTitle.textContent=title;outputBody.innerHTML='';const grid=document.createElement('div');grid.className=`matrix ${matrix.length===3?'matrix-three':''}`;renderGrid(grid,matrix);outputBody.appendChild(grid);output.classList.add('show');
+      }
+      function showScalarResult(title,value){outputTitle.textContent=title;outputBody.innerHTML='';const span=document.createElement('strong');span.className='empty-output';span.style.fontSize='22px';span.style.color='var(--ink)';span.textContent=formatNumber(value);outputBody.appendChild(span);output.classList.add('show');}
+      function updateOperation(){
+        const single=['transpose','determinant','inverse'].includes(operation);
+        groupB.style.opacity=single?'.42':'1';
+        [...gridB.querySelectorAll('input')].forEach(input=>input.disabled=single);
+        calcSymbol.textContent=symbols[operation];
+        clearResult();
+      }
+      function calculate(){
+        clearResult();const size=Number(sizeSelect.value);
+        try{
+          const A=readMatrix(gridA,size,'Matrix A');let result,title;
+          if(operation==='add'||operation==='subtract'||operation==='multiply'){
+            const B=readMatrix(gridB,size,'Matrix B');
+            if(operation==='add'){result=A.map((row,r)=>row.map((v,c)=>v+B[r][c]));title='A + B';}
+            if(operation==='subtract'){result=A.map((row,r)=>row.map((v,c)=>v-B[r][c]));title='A − B';}
+            if(operation==='multiply'){result=A.map(row=>B[0].map((_,c)=>row.reduce((sum,value,k)=>sum+value*B[k][c],0)));title='A × B';}
+          }else if(operation==='transpose'){
+            result=A[0].map((_,c)=>A.map(row=>row[c]));title='Transpose of A (Aᵀ)';
+          }else if(operation==='determinant'){
+            const det=determinant(A);showScalarResult('Determinant of A',det);setMessage('Done. The determinant is calculated from Matrix A.','success');return;
+          }else{
+            result=inverse(A);if(result===null)throw new Error('Matrix A has no inverse because its determinant is 0.');title='Inverse of A (A⁻¹)';
+          }
+          showMatrixResult(title,result);setMessage('Calculation complete. Results smaller than 0.0000005 are rounded for display.','success');
+        }catch(error){setMessage(error.message||'Something went wrong. Check the entries and try again.','error');}
+      }
+      function reset(){
+        const size=Number(sizeSelect.value);makeGrid(gridA,size,'Matrix A');makeGrid(gridB,size,'Matrix B');clearResult();
+      }
+      sizeSelect.addEventListener('change',reset);
+      operations.forEach(button=>button.addEventListener('click',()=>{operation=button.dataset.op;operations.forEach(item=>item.classList.toggle('active',item===button));updateOperation();}));
+      document.getElementById('calculateButton').addEventListener('click',calculate);
+      document.getElementById('resetButton').addEventListener('click',reset);
+      makeGrid(gridA,2,'Matrix A');makeGrid(gridB,2,'Matrix B');updateOperation();
+    })();
+  </script>
+</body>
+</html>
