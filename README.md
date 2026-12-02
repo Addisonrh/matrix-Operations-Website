@@ -1,4 +1,4 @@
-# Matrix Operations
+# Matrix Operations Made Easy
 
 A simple responsive website for learning matrix vocabulary and matrix operations. Open `index.html` in a browser to use it. The site has no external dependencies.
 
@@ -10,6 +10,6 @@ A simple responsive website for learning matrix vocabulary and matrix operations
 - An explanation of an undefined matrix product
 - A separate color-coded multiplication diagram
 - Four common mistakes and testing tips
-- An interactive three-question quiz in the More section
+- A six-question practice quiz covering dimensions, addition, subtraction and multiplication, with question-by-question correction feedback
 
 The site is built with HTML, CSS and JavaScript in `index.html`.
